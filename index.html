@@ -3,99 +3,478 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111714">
-  <title>Math Study | Daily Practice</title>
+  <meta name="theme-color" content="#211f1d">
+  <title>Opening Lab | Learn and play chess</title>
   <style>
     :root {
       color-scheme: dark;
-      --background: #111714;
-      --panel: #19221c;
-      --text: #edf2e9;
-      --muted: #a3afa5;
-      --accent: #c0ec73;
-      --line: #354139;
+      --background: #211f1d;
+      --panel: #2b2926;
+      --panel-raised: #32302c;
+      --line: #403d38;
+      --text: #f3f1ed;
+      --muted: #aaa69e;
+      --green: #a7cf69;
+      --green-dark: #73954b;
+      --red: #ff7774;
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-synthesis: none;
     }
     * { box-sizing: border-box; }
-    body { min-width: 320px; min-height: 100vh; margin: 0; background: radial-gradient(ellipse at 50% 0, #35432c 0, var(--background) 48rem); color: var(--text); }
-    .shell { width: min(940px, calc(100% - 40px)); margin: 0 auto; }
-    header { display: flex; min-height: 76px; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
-    .brand { color: var(--text); font-size: 15px; font-weight: 750; letter-spacing: .04em; text-decoration: none; }
-    .brand span { color: var(--accent); }
-    .daily { color: var(--muted); font-size: 13px; }
-    main { padding: clamp(44px, 9vw, 92px) 0 64px; }
-    .eyebrow { margin: 0 0 12px; color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-    h1 { max-width: 700px; margin: 0; font-size: clamp(38px, 7vw, 66px); line-height: 1.03; letter-spacing: -.045em; }
-    .intro { max-width: 590px; margin: 20px 0 34px; color: var(--muted); font-size: 17px; line-height: 1.65; }
-    .grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(230px, .7fr); gap: 18px; align-items: stretch; }
-    .card { padding: clamp(22px, 4vw, 34px); border: 1px solid var(--line); border-radius: 12px; background: #19221ce8; box-shadow: 0 18px 50px #0002; }
-    .card h2 { margin: 0 0 8px; font-size: 20px; }
-    .card p { color: var(--muted); line-height: 1.6; }
-    .problem { margin: 30px 0; color: var(--accent); font-size: clamp(38px, 7vw, 58px); font-weight: 700; letter-spacing: .04em; }
-    .answer-row { display: flex; flex-wrap: wrap; gap: 10px; }
-    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
-    input { width: 150px; min-height: 48px; padding: 0 14px; border: 1px solid var(--line); border-radius: 7px; background: var(--background); color: var(--text); font: inherit; font-size: 17px; }
-    input:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-    button, .app-link { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: 0 18px; border: 0; border-radius: 7px; background: var(--accent); color: #172019; cursor: pointer; font: inherit; font-weight: 750; text-decoration: none; }
-    button:hover, .app-link:hover { background: #d3f596; }
-    .feedback { min-height: 24px; margin: 14px 0 0 !important; color: var(--accent) !important; }
-    .side-card { display: flex; flex-direction: column; justify-content: space-between; }
-    .side-card .app-link { width: 100%; margin-top: 20px; }
-    .topics { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
-    .topics span { padding: 7px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 12px; }
-    footer { padding: 20px 0 30px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
-    @media (max-width: 650px) {
-      .shell { width: min(100% - 28px, 500px); }
-      .grid { grid-template-columns: 1fr; }
-      .daily { font-size: 11px; }
+    [hidden] { display: none !important; }
+    body { min-width: 320px; min-height: 100vh; margin: 0; background: var(--background); color: var(--text); }
+    button, a { font: inherit; }
+    a { color: inherit; }
+    button:focus-visible, a:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); font-size: 15px; font-weight: 850; letter-spacing: .06em; text-decoration: none; }
+    .brand-mark { display: grid; width: 29px; height: 29px; grid-template-columns: 1fr 1fr; overflow: hidden; border: 1px solid #6f8b50; border-radius: 5px; transform: rotate(-4deg); }
+    .brand-mark i:nth-child(1), .brand-mark i:nth-child(4) { background: var(--green); }
+    .brand-mark i:nth-child(2), .brand-mark i:nth-child(3) { background: #394a31; }
+    .brand span:last-child { color: var(--green); }
+    .landing-view { min-height: 100vh; background: radial-gradient(ellipse at 70% 8%, #34412a 0, transparent 34rem), var(--background); }
+    .landing-header { display: flex; width: min(1200px, calc(100% - 48px)); min-height: 78px; align-items: center; justify-content: space-between; margin: auto; border-bottom: 1px solid #ffffff15; }
+    .landing-actions { display: flex; align-items: center; gap: 10px; }
+    .button { display: inline-flex; min-height: 43px; align-items: center; justify-content: center; padding: 0 17px; border: 1px solid transparent; border-radius: 6px; background: var(--green); color: #1b2117; cursor: pointer; font-size: 13px; font-weight: 750; text-decoration: none; transition: background 150ms ease, border-color 150ms ease, transform 150ms ease; }
+    .button:hover { background: #bce584; transform: translateY(-1px); }
+    .button.secondary { border-color: var(--line); background: transparent; color: var(--text); }
+    .button.secondary:hover { border-color: #77736b; background: #ffffff09; }
+    .button.quiet { background: transparent; color: var(--muted); }
+    .button.quiet:hover { color: var(--text); }
+    .landing-main { width: min(1200px, calc(100% - 48px)); margin: auto; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, .82fr); align-items: center; gap: clamp(35px, 8vw, 100px); padding: clamp(62px, 10vw, 120px) 0 82px; }
+    .eyebrow { margin: 0 0 14px; color: var(--green); font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { max-width: 680px; margin: 0; font-size: clamp(44px, 7vw, 78px); line-height: .99; letter-spacing: -.06em; }
+    .hero-copy { max-width: 560px; margin: 23px 0 27px; color: #c1bdb5; font-size: 17px; line-height: 1.7; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero-note { margin: 16px 0 0; color: var(--muted); font-size: 12px; }
+    .preview-wrap { position: relative; padding: 14px; border: 1px solid #ffffff14; border-radius: 13px; background: #151513; box-shadow: 0 28px 75px #0006; transform: rotate(1deg); }
+    .preview-board { display: grid; grid-template-columns: repeat(8, 1fr); overflow: hidden; aspect-ratio: 1; border-radius: 4px; }
+    .preview-square { position: relative; display: grid; place-items: center; aspect-ratio: 1; background: #eeeed2; }
+    .preview-square.dark { background: #769656; }
+    .preview-piece { width: 82%; height: 82%; object-fit: contain; }
+    .preview-caption { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 15px 3px 1px; color: var(--muted); font-size: 12px; }
+    .preview-caption strong { color: var(--text); font-size: 14px; }
+    .preview-caption span:last-child { color: var(--green); }
+    .features { padding: 27px 0 74px; border-top: 1px solid #ffffff15; }
+    .features-heading { margin: 0 0 18px; font-size: 21px; letter-spacing: -.025em; }
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+    .feature { min-height: 130px; padding: 19px; border: 1px solid var(--line); border-radius: 8px; background: #ffffff06; }
+    .feature-icon { display: inline-grid; width: 34px; height: 34px; place-items: center; margin-bottom: 10px; border-radius: 8px; background: #a7cf691b; color: var(--green); font-size: 18px; }
+    .feature h3 { margin: 0; font-size: 14px; }
+    .feature p { margin: 7px 0 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .landing-footer { padding: 20px 24px 28px; border-top: 1px solid #ffffff15; color: var(--muted); text-align: center; font-size: 11px; }
+
+    .dashboard-view { min-height: 100vh; }
+    .dashboard-shell { display: grid; width: min(1500px, 100%); min-height: 100vh; grid-template-columns: 70px minmax(0, 1fr); margin: auto; }
+    .sidebar { position: sticky; top: 0; display: flex; height: 100vh; flex-direction: column; align-items: center; gap: 7px; padding: 16px 8px; border-right: 1px solid #ffffff0d; background: #1b1a18; }
+    .sidebar .brand-mark { width: 34px; height: 34px; margin-bottom: 15px; }
+    .side-link { display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid transparent; border-radius: 7px; color: #b7b3ac; font-size: 19px; text-decoration: none; }
+    .side-link:hover, .side-link[aria-current="page"] { border-color: #ffffff0d; background: #ffffff0b; color: var(--green); }
+    .side-spacer { flex: 1; }
+    .side-link.small { height: 38px; font-size: 16px; }
+    .dashboard-main { min-width: 0; padding: 0 clamp(17px, 3.2vw, 46px) 42px; }
+    .dashboard-header { display: flex; min-height: 76px; align-items: center; justify-content: space-between; gap: 18px; border-bottom: 1px solid #ffffff12; }
+    .player { display: flex; min-width: 0; align-items: center; gap: 11px; }
+    .avatar { display: grid; width: 34px; height: 34px; flex: 0 0 auto; place-items: center; border: 1px solid #708a51; border-radius: 50%; background: #36472e; color: #d3edaa; font-size: 12px; font-weight: 800; }
+    .player-copy { min-width: 0; }
+    .player-copy strong { display: block; overflow: hidden; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+    .player-copy span { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; }
+    .header-links { display: flex; align-items: center; gap: 5px; }
+    .header-link { min-height: 34px; padding: 0 10px; border: 1px solid transparent; border-radius: 5px; background: transparent; color: var(--muted); cursor: pointer; font-size: 11px; text-decoration: none; }
+    .header-link:hover { border-color: var(--line); color: var(--text); }
+    .guest-alert { display: flex; align-items: start; gap: 10px; margin: 18px 0 25px; padding: 12px 14px; border: 1px solid #a74845; border-radius: 6px; background: #7c302c36; color: #ffaaa5; font-size: 12px; line-height: 1.5; }
+    .guest-alert strong { color: #ffc0bc; }
+    .welcome { display: flex; align-items: end; justify-content: space-between; gap: 15px; margin: 0 0 20px; }
+    .welcome .eyebrow { margin-bottom: 7px; font-size: 9px; }
+    h2 { margin: 0; font-size: clamp(23px, 3vw, 31px); letter-spacing: -.04em; }
+    .welcome p { margin: 7px 0 0; color: var(--muted); font-size: 12px; }
+    .summary-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px; margin-bottom: 23px; }
+    .summary-card { min-width: 0; padding: 15px 16px; border: 1px solid #ffffff0d; border-radius: 7px; background: var(--panel); }
+    .summary-top { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 10px; }
+    .summary-icon { font-size: 19px; }
+    .summary-card strong { display: block; margin: 8px 0 0 28px; font-size: 23px; letter-spacing: -.04em; }
+    .summary-card small { margin-left: 5px; color: var(--muted); font-size: 10px; font-weight: 400; }
+    .dashboard-columns { display: grid; grid-template-columns: minmax(0, 1fr) 235px; gap: 18px; align-items: start; }
+    .dashboard-left { min-width: 0; }
+    .dashboard-content { display: grid; grid-template-columns: 205px minmax(0, 1fr); gap: 15px; align-items: start; }
+    .action-list { display: grid; gap: 9px; }
+    .action-card { display: flex; min-height: 63px; align-items: center; gap: 12px; padding: 11px 13px; border: 1px solid #ffffff0a; border-radius: 6px; background: var(--panel); text-decoration: none; transition: background 150ms ease, transform 150ms ease; }
+    .action-card:hover { background: var(--panel-raised); transform: translateY(-1px); }
+    .action-icon { width: 33px; text-align: center; font-size: 23px; }
+    .action-card strong { display: block; font-size: 12px; }
+    .action-card span:last-child { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; }
+    .section-title { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 11px; font-size: 14px; }
+    .text-link { color: var(--muted); font-size: 10px; text-decoration: none; }
+    .text-link:hover { color: var(--green); }
+    .activity-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; }
+    .activity-card { min-width: 0; overflow: hidden; border: 1px solid #ffffff0b; border-radius: 6px; background: var(--panel); text-decoration: none; transition: transform 150ms ease, border-color 150ms ease; }
+    .activity-card:hover { transform: translateY(-2px); border-color: #758b56; }
+    .activity-card .preview-board { border-radius: 0; }
+    .activity-copy { min-height: 60px; padding: 10px 11px; }
+    .activity-copy strong { display: block; font-size: 11px; }
+    .activity-copy span { display: block; margin-top: 5px; color: var(--muted); font-size: 9px; }
+    .lower-section { margin-top: 20px; }
+    .recent-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .recent-card { display: flex; align-items: center; gap: 11px; padding: 12px; border: 1px solid #ffffff0b; border-radius: 6px; background: var(--panel); text-decoration: none; }
+    .recent-card:hover { background: var(--panel-raised); }
+    .recent-mark { display: grid; width: 35px; height: 35px; flex: 0 0 auto; place-items: center; border-radius: 5px; background: #749456; color: #fff; font-size: 17px; }
+    .recent-card strong { display: block; font-size: 11px; }
+    .recent-card span { display: block; margin-top: 4px; color: var(--muted); font-size: 9px; }
+    .progress-card { padding: 15px; border: 1px solid #ffffff0d; border-radius: 7px; background: var(--panel); }
+    .division { padding: 13px 0 16px; text-align: center; }
+    .division .trophy { display: block; margin: 7px 0; font-size: 48px; }
+    .division strong { display: block; font-size: 22px; }
+    .division span { color: var(--muted); font-size: 10px; }
+    .progress-row { display: flex; justify-content: space-between; gap: 8px; padding: 10px 0; border-top: 1px solid #ffffff0e; color: var(--muted); font-size: 10px; }
+    .progress-row strong { color: var(--text); font-size: 11px; }
+    .progress-bar { height: 5px; overflow: hidden; margin: 0 0 13px; border-radius: 4px; background: #48463f; }
+    .progress-bar span { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--green); transition: width 250ms ease; }
+    .side-cta { display: block; margin-top: 12px; text-align: center; }
+
+    dialog { width: min(430px, calc(100% - 32px)); padding: 0; border: 1px solid #57534b; border-radius: 10px; background: #292723; color: var(--text); box-shadow: 0 25px 90px #0009; }
+    dialog::backdrop { background: #000a; backdrop-filter: blur(3px); }
+    .dialog-content { padding: 25px; }
+    .dialog-top { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+    .dialog-top h2 { font-size: 23px; }
+    .dialog-copy { margin: 14px 0 18px; color: #c4c0b9; font-size: 13px; line-height: 1.65; }
+    .dialog-note { margin: 0 0 19px; padding: 10px 12px; border: 1px solid #a74845; border-radius: 5px; background: #7c302c36; color: #ffaaa5; font-size: 11px; line-height: 1.5; }
+    .dialog-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .close-button { display: grid; width: 32px; height: 32px; place-items: center; border: 1px solid var(--line); border-radius: 5px; background: transparent; color: var(--muted); cursor: pointer; }
+    @media (max-width: 1050px) {
+      .dashboard-content { grid-template-columns: 1fr; }
+      .action-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .action-card { align-items: start; flex-direction: column; gap: 6px; }
+      .action-icon { text-align: left; }
+      .dashboard-columns { grid-template-columns: minmax(0, 1fr) 205px; }
+    }
+    @media (max-width: 760px) {
+      .landing-header, .landing-main { width: min(100% - 32px, 560px); }
+      .landing-header { min-height: 68px; }
+      .landing-actions { gap: 3px; }
+      .landing-actions .button { min-height: 38px; padding: 0 10px; font-size: 11px; }
+      .hero { grid-template-columns: 1fr; gap: 30px; padding-top: 60px; }
+      .preview-wrap { width: min(100%, 410px); margin: auto; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .feature { min-height: 0; }
+      .dashboard-shell { grid-template-columns: 52px minmax(0, 1fr); }
+      .sidebar { padding: 12px 4px; }
+      .sidebar .brand-mark { width: 30px; height: 30px; }
+      .side-link { width: 39px; height: 40px; }
+      .dashboard-main { padding: 0 13px 30px; }
+      .header-link { padding: 0 7px; font-size: 10px; }
+      .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .dashboard-columns { grid-template-columns: 1fr; }
+      .progress-card { display: grid; grid-template-columns: 1fr 1fr; gap: 0 13px; }
+      .progress-card .section-title, .progress-card .division, .progress-card .progress-bar, .progress-card .side-cta { grid-column: 1 / -1; }
+      .division { padding: 3px 0 10px; }
+    }
+    @media (max-width: 500px) {
+      .landing-header, .landing-main { width: calc(100% - 24px); }
+      .landing-header > .button { display: none; }
+      .landing-header .brand { font-size: 13px; }
+      .landing-actions .button { padding: 0 8px; }
+      .hero { padding: 47px 0 55px; }
+      h1 { font-size: clamp(42px, 12vw, 60px); }
+      .hero-copy { font-size: 14px; }
+      .dashboard-header { min-height: 65px; gap: 5px; }
+      .player { gap: 7px; }
+      .player-copy strong { max-width: 95px; font-size: 11px; }
+      .player-copy span { font-size: 9px; }
+      .header-link { padding: 0 5px; font-size: 9px; }
+      .welcome { align-items: start; flex-direction: column; }
+      .summary-card { padding: 11px; }
+      .summary-card strong { font-size: 20px; }
+      .activity-grid { gap: 7px; }
+      .activity-copy { padding: 8px; }
+      .activity-copy strong { font-size: 10px; }
+      .activity-copy span { font-size: 8px; }
+      .action-list { gap: 6px; }
+      .action-card { padding: 9px; }
+      .action-card strong { font-size: 10px; }
+      .action-card span:last-child { font-size: 9px; }
+      .recent-list { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
     }
   </style>
 </head>
 <body>
-  <header class="shell">
-    <a class="brand" href="./index.html">MATH <span>STUDY</span></a>
-    <span class="daily">A little practice, every day</span>
-  </header>
-  <main class="shell">
-    <p class="eyebrow">Daily math practice</p>
-    <h1>Build confidence, one problem at a time.</h1>
-    <p class="intro">Warm up with a quick arithmetic challenge, then explore more learning activities in the study studio.</p>
-    <div class="grid">
-      <section class="card" aria-labelledby="practice-title">
-        <h2 id="practice-title">Quick practice</h2>
-        <p>Solve the equation and check your answer.</p>
-        <div class="problem" id="problem" aria-live="polite">18 × 7 = ?</div>
-        <form id="answer-form">
-          <div class="answer-row">
-            <label class="sr-only" for="answer">Your answer</label>
-            <input id="answer" type="number" inputmode="numeric" placeholder="Your answer" required>
-            <button type="submit">Check answer</button>
-          </div>
-          <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
-        </form>
-        <div class="topics" aria-label="Math topics"><span>Arithmetic</span><span>Patterns</span><span>Problem solving</span></div>
-      </section>
-      <aside class="card side-card">
+  <section class="landing-view" id="landing-view">
+    <header class="landing-header">
+      <a class="brand" href="./index.html" aria-label="Opening Lab home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>OPENING <span>LAB</span></span>
+      </a>
+      <div class="landing-actions">
+        <button class="button quiet" type="button" data-account-mode="login">Log in</button>
+        <button class="button secondary" type="button" data-account-mode="signup">Sign up</button>
+        <button class="button" type="button" data-enter-guest>Enter as guest</button>
+      </div>
+    </header>
+    <main class="landing-main">
+      <section class="hero" aria-labelledby="hero-title">
         <div>
-          <p class="eyebrow">More to explore</p>
-          <h2>Strategy Learning Studio</h2>
-          <p>Study openings, practice move-by-move, and track your learning progress.</p>
+          <p class="eyebrow">Your chess journey starts here</p>
+          <h1 id="hero-title">Play smarter.<br>Learn every move.</h1>
+          <p class="hero-copy">Build opening confidence, practice against the computer, and discover the ideas behind every position. Start exploring now—no account needed.</p>
+          <div class="hero-actions">
+            <button class="button" type="button" data-enter-guest>Explore as guest <span aria-hidden="true">&nbsp;→</span></button>
+            <button class="button secondary" type="button" data-account-mode="signup">Create an account</button>
+          </div>
+          <p class="hero-note">Guest progress stays in this browser and does not sync to an account.</p>
         </div>
-        <a class="app-link" href="./learning.html#play">Play Stockfish at 1200 Elo</a>
-      </aside>
+        <div class="preview-wrap" aria-label="Chess position preview">
+          <div class="preview-board" id="hero-board" role="img" aria-label="Chessboard preview"></div>
+          <div class="preview-caption"><strong>Every position has an idea.</strong><span>START LEARNING ↗</span></div>
+        </div>
+      </section>
+      <section class="features" aria-labelledby="features-title">
+        <h2 class="features-heading" id="features-title">Everything you need to improve</h2>
+        <div class="feature-grid">
+          <article class="feature"><span class="feature-icon" aria-hidden="true">♟</span><h3>Learn openings</h3><p>Practice trusted lines one move at a time and understand the plans behind them.</p></article>
+          <article class="feature"><span class="feature-icon" aria-hidden="true">♜</span><h3>Play the computer</h3><p>Start a game against Stockfish and choose a challenge that suits your level.</p></article>
+          <article class="feature"><span class="feature-icon" aria-hidden="true">✦</span><h3>Track your progress</h3><p>See your practice history, achievements, and personal rating in one place.</p></article>
+        </div>
+      </section>
+    </main>
+    <footer class="landing-footer">Opening Lab · Learn the moves. Understand the ideas.</footer>
+  </section>
+
+  <section class="dashboard-view" id="dashboard-view" hidden>
+    <div class="dashboard-shell">
+      <nav class="sidebar" aria-label="Main navigation">
+        <a class="brand-mark" href="./index.html" aria-label="Opening Lab dashboard"><i></i><i></i><i></i><i></i></a>
+        <a class="side-link" href="./learning.html#play" aria-label="Play chess" title="Play">♟</a>
+        <a class="side-link" href="./learning.html#train" aria-label="Train openings" title="Train">♞</a>
+        <a class="side-link" href="./learning.html#openings" aria-label="Learn openings" title="Learn">♜</a>
+        <a class="side-link" href="./profile.html" aria-label="Your profile" title="Profile">♙</a>
+        <a class="side-link" href="./learning.html#play" aria-label="Game review and practice" title="Review">⌕</a>
+        <span class="side-spacer"></span>
+        <a class="side-link small" href="./profile.html" aria-label="Settings" title="Settings">⚙</a>
+        <button class="side-link small" id="exit-guest" type="button" aria-label="Return to welcome page" title="Exit guest mode">↪</button>
+      </nav>
+      <main class="dashboard-main">
+        <header class="dashboard-header">
+          <div class="player">
+            <span class="avatar" id="player-avatar" aria-hidden="true">G</span>
+            <div class="player-copy"><strong id="player-name">Guest player</strong><span>Opening Lab learner</span></div>
+          </div>
+          <nav class="header-links" aria-label="Account and profile">
+            <a class="header-link" href="./profile.html">My profile</a>
+            <button class="header-link" type="button" data-account-mode="login">Log in</button>
+            <button class="header-link" type="button" data-account-mode="signup">Sign up</button>
+          </nav>
+        </header>
+        <div class="guest-alert" role="status">
+          <span aria-hidden="true">●</span>
+          <div><strong>Guest mode:</strong> your progress is saved only in this browser. It won’t sync to an account or another device. Create an account when sign-up is available to keep it connected.</div>
+        </div>
+        <section class="welcome" aria-labelledby="dashboard-title">
+          <div><p class="eyebrow">WELCOME TO YOUR CHESS STUDIO</p><h2 id="dashboard-title">Ready for your next move?</h2><p>Choose a way to practice and make today count.</p></div>
+          <a class="button" href="./learning.html#play">Start playing <span aria-hidden="true">&nbsp;→</span></a>
+        </section>
+        <section class="summary-grid" aria-label="Your chess activity">
+          <article class="summary-card"><div class="summary-top"><span class="summary-icon" aria-hidden="true">♟</span>Games played</div><strong id="games-count">0</strong></article>
+          <article class="summary-card"><div class="summary-top"><span class="summary-icon" aria-hidden="true">✦</span>Opening lines learned</div><strong id="lessons-count">0</strong></article>
+          <article class="summary-card"><div class="summary-top"><span class="summary-icon" aria-hidden="true">♜</span>Practice rating</div><strong id="rating-count">400<small> ELO</small></strong></article>
+          <article class="summary-card"><div class="summary-top"><span class="summary-icon" aria-hidden="true">◷</span>Daily goal</div><strong><span id="daily-count">0</span><small> / 5 today</small></strong></article>
+        </section>
+        <div class="dashboard-columns">
+          <div class="dashboard-left">
+            <div class="dashboard-content">
+              <section class="action-list" aria-label="Quick actions">
+                <a class="action-card" href="./learning.html#play"><span class="action-icon" aria-hidden="true">⚡</span><span><strong>Play a game</strong><span>Take on the computer</span></span></a>
+                <a class="action-card" href="./learning.html#openings"><span class="action-icon" aria-hidden="true">♞</span><span><strong>Learn an opening</strong><span>Build your repertoire</span></span></a>
+                <a class="action-card" href="./learning.html#train"><span class="action-icon" aria-hidden="true">🎯</span><span><strong>Practice a line</strong><span>Train move by move</span></span></a>
+              </section>
+              <section aria-labelledby="continue-title">
+                <h3 class="section-title" id="continue-title">Pick up where you left off <a class="text-link" href="./learning.html#openings">All lessons →</a></h3>
+                <div class="activity-grid">
+                  <a class="activity-card" href="./learning.html#openings" aria-label="Continue learning openings">
+                    <div class="preview-board" id="lesson-board" role="img" aria-label="Opening lesson position"></div>
+                    <div class="activity-copy"><strong>Opening lessons</strong><span>Learn plans and key moves</span></div>
+                  </a>
+                  <a class="activity-card" href="./learning.html#play" aria-label="Play against the computer">
+                    <div class="preview-board" id="play-board" role="img" aria-label="Chess game position"></div>
+                    <div class="activity-copy"><strong>Play Stockfish</strong><span>Choose your side and level</span></div>
+                  </a>
+                  <a class="activity-card" href="./profile.html" aria-label="View achievements and progress">
+                    <div class="preview-board" id="progress-board" role="img" aria-label="Chess practice position"></div>
+                    <div class="activity-copy"><strong>Your progress</strong><span>Stats and achievements</span></div>
+                  </a>
+                </div>
+              </section>
+            </div>
+            <section class="lower-section" aria-labelledby="quick-start-title">
+              <h3 class="section-title" id="quick-start-title">Quick start <a class="text-link" href="./learning.html#train">Start training →</a></h3>
+              <div class="recent-list">
+                <a class="recent-card" href="./learning.html#openings"><span class="recent-mark" aria-hidden="true">♗</span><span><strong>Explore opening ideas</strong><span>Find a line for White or Black</span></span></a>
+                <a class="recent-card" href="./learning.html#play"><span class="recent-mark" aria-hidden="true">♜</span><span><strong>Play a practice game</strong><span>Learn from every position</span></span></a>
+              </div>
+            </section>
+          </div>
+          <aside class="progress-card" aria-labelledby="progress-title">
+            <h3 class="section-title" id="progress-title">Your progress <span aria-hidden="true">ⓘ</span></h3>
+            <div class="division"><span class="trophy" aria-hidden="true">🏆</span><strong id="division-rating">400</strong><span>Practice rating · Getting started</span></div>
+            <div class="progress-bar" role="progressbar" aria-label="Opening lesson progress" aria-valuemin="0" aria-valuemax="18" aria-valuenow="0"><span id="lesson-progress-bar"></span></div>
+            <div class="progress-row"><span>Opening lines learned</span><strong id="progress-lessons">0 / 18</strong></div>
+            <div class="progress-row"><span>Games won</span><strong id="wins-count">0</strong></div>
+            <a class="button secondary side-cta" href="./profile.html">View profile</a>
+          </aside>
+        </div>
+      </main>
     </div>
-  </main>
-  <footer class="shell">Daily practice helps turn small steps into lasting skills.</footer>
+  </section>
+
+  <dialog id="account-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-content">
+      <div class="dialog-top">
+        <div><p class="eyebrow">ACCOUNT ACCESS</p><h2 id="dialog-title">Sign-up is coming soon</h2></div>
+        <button class="close-button" id="close-dialog" type="button" aria-label="Close dialog">×</button>
+      </div>
+      <p class="dialog-copy" id="dialog-copy">Account sign-in is not connected yet. Supabase support can be added later; no password is requested or stored on this page.</p>
+      <p class="dialog-note">You can keep playing as a guest. Progress is stored only in this browser and won’t sync between devices.</p>
+      <div class="dialog-actions">
+        <button class="button" type="button" data-enter-guest>Continue as guest</button>
+        <button class="button secondary" id="dismiss-dialog" type="button">Maybe later</button>
+      </div>
+    </div>
+  </dialog>
+
   <script>
-    const form = document.getElementById('answer-form');
-    const answer = document.getElementById('answer');
-    const feedback = document.getElementById('feedback');
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      feedback.textContent = Number(answer.value) === 126
-        ? 'Correct! 18 × 7 = 126. Great work.'
-        : 'Not quite yet. Try multiplying 18 by 7 once more.';
+    const entryKey = 'opening-lab-entry-v1';
+    const progressKey = 'debyutnaya-progress-v1';
+    const recordKey = 'opening-lab-bot-record-v1';
+    const profileKey = 'opening-lab-profile-settings-v1';
+    const pieceAssets = {
+      K: 'K-white.svg', Q: 'Q-white.svg', R: 'R-white.svg', B: 'B-white.svg', N: 'N-white.svg', P: 'P-white.svg',
+      k: 'k-black.svg', q: 'q-black.svg', r: 'r-black.svg', b: 'b-black.svg', n: 'n-black.svg', p: 'p-black.svg'
+    };
+    const previewPositions = {
+      hero: ['rnbqkbnr', 'pppppppp', '........', '........', '........', '........', 'PPPPPPPP', 'RNBQKBNR'],
+      lesson: ['r.bqk.nr', 'pppp.ppp', '..n..p..', '..b.p...', '..B.P...', '..N.....', 'PPPP.PPP', 'RNBQK..R'],
+      play: ['rnbqk..r', 'pppp.ppp', '.....n..', '....p...', '..B.P...', '..N.....', 'PPPP.PPP', 'RNBQK..R'],
+      progress: ['r.bqkbnr', 'ppp..ppp', '..n.pp..', '...p....', '...P....', '..N.PN..', 'PPP..PPP', 'R.BQKB.R']
+    };
+    const dialog = document.getElementById('account-dialog');
+
+    function renderPreview(id, rows, label) {
+      const board = document.getElementById(id);
+      if (!board) return;
+      board.setAttribute('aria-label', label);
+      rows.forEach((row, rank) => {
+        [...row].forEach((piece, file) => {
+          const square = document.createElement('span');
+          square.className = 'preview-square' + ((rank + file) % 2 === 0 ? ' dark' : '');
+          square.setAttribute('aria-hidden', 'true');
+          if (piece !== '.') {
+            const image = document.createElement('img');
+            image.className = 'preview-piece';
+            image.src = './pieces/' + pieceAssets[piece];
+            image.alt = '';
+            image.loading = 'lazy';
+            image.draggable = false;
+            square.append(image);
+          }
+          board.append(square);
+        });
+      });
+    }
+
+    function readLocalJson(key) {
+      try {
+        const value = localStorage.getItem(key);
+        return value ? JSON.parse(value) : null;
+      } catch (error) {
+        console.warn('Could not read local Opening Lab data.', error);
+        return null;
+      }
+    }
+
+    function renderDashboard() {
+      const profile = readLocalJson(profileKey);
+      const progress = readLocalJson(progressKey);
+      const record = readLocalJson(recordKey);
+      const name = typeof profile?.name === 'string' && profile.name.trim() ? profile.name.trim() : 'Guest player';
+      const initials = name.split(/\s+/).slice(0, 2).map((part) => part[0]).join('').toUpperCase();
+      const lessons = Array.isArray(progress?.learned) ? progress.learned.length : 0;
+      const games = Number.isFinite(Number(record?.gamesPlayed)) ? Number(record.gamesPlayed) : 0;
+      const wins = Number.isFinite(Number(record?.wins)) ? Number(record.wins) : 0;
+      const rating = Number.isFinite(Number(record?.rating)) ? Number(record.rating) : 400;
+      const today = new Date().toISOString().slice(0, 10);
+      const dailyCount = progress?.date === today && Number.isFinite(Number(progress.completedToday))
+        ? Math.max(0, Math.min(5, Number(progress.completedToday)))
+        : 0;
+      document.getElementById('player-name').textContent = name;
+      document.getElementById('player-avatar').textContent = initials || 'G';
+      document.getElementById('games-count').textContent = String(games);
+      document.getElementById('lessons-count').textContent = String(lessons);
+      document.getElementById('rating-count').innerHTML = rating + '<small> ELO</small>';
+      document.getElementById('daily-count').textContent = String(dailyCount);
+      document.getElementById('division-rating').textContent = String(rating);
+      document.getElementById('wins-count').textContent = String(wins);
+      const lessonPercent = Math.min(100, lessons / 18 * 100);
+      document.getElementById('lesson-progress-bar').style.width = lessonPercent + '%';
+      document.querySelector('.progress-bar').setAttribute('aria-valuenow', String(Math.min(18, lessons)));
+      document.getElementById('progress-lessons').textContent = Math.min(lessons, 18) + ' / 18';
+    }
+
+    function showDashboard() {
+      document.getElementById('landing-view').hidden = true;
+      document.getElementById('dashboard-view').hidden = false;
+      renderDashboard();
+      if (dialog.open) dialog.close();
+      window.scrollTo(0, 0);
+    }
+
+    function enterAsGuest() {
+      try {
+        localStorage.setItem(entryKey, 'guest');
+      } catch (error) {
+        console.warn('Guest mode could not be remembered in this browser.', error);
+      }
+      showDashboard();
+    }
+
+    function hasRememberedGuest() {
+      try {
+        return localStorage.getItem(entryKey) === 'guest';
+      } catch (error) {
+        console.warn('Could not check the saved Opening Lab entry.', error);
+        return false;
+      }
+    }
+
+    document.querySelectorAll('[data-enter-guest]').forEach((button) => button.addEventListener('click', enterAsGuest));
+    document.querySelectorAll('[data-account-mode]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const signingUp = button.dataset.accountMode === 'signup';
+        document.getElementById('dialog-title').textContent = signingUp ? 'Sign-up is coming soon' : 'Log in is coming soon';
+        document.getElementById('dialog-copy').textContent = signingUp
+          ? 'Account creation is not connected yet. Supabase support can be added later; no password is requested or stored on this page.'
+          : 'Account sign-in is not connected yet. Supabase support can be added later; no password is requested or stored on this page.';
+        dialog.showModal();
+      });
     });
+    document.getElementById('close-dialog').addEventListener('click', () => dialog.close());
+    document.getElementById('dismiss-dialog').addEventListener('click', () => dialog.close());
+    document.getElementById('exit-guest').addEventListener('click', () => {
+      try {
+        localStorage.removeItem(entryKey);
+      } catch (error) {
+        console.warn('Guest mode could not be cleared in this browser.', error);
+      }
+      document.getElementById('dashboard-view').hidden = true;
+      document.getElementById('landing-view').hidden = false;
+      window.scrollTo(0, 0);
+    });
+
+    renderPreview('hero-board', previewPositions.hero, 'Chess starting position');
+    renderPreview('lesson-board', previewPositions.lesson, 'Opening lesson position');
+    renderPreview('play-board', previewPositions.play, 'Chess game position');
+    renderPreview('progress-board', previewPositions.progress, 'Chess practice position');
+    if (hasRememberedGuest()) showDashboard();
   </script>
 </body>
 </html>

@@ -113,16 +113,23 @@
     .practice-subtitle { margin: 4px 0 0; color: var(--muted); font-size: 11px; }
     .move-counter { white-space: nowrap; padding: 7px 9px; border: 1px solid var(--line); border-radius: 5px; color: var(--muted); font-family: var(--mono); font-size: 10px; }
     .board-frame { position: relative; padding: 8px; border: 1px solid #dfe4dc; border-radius: 7px; background: #fff; box-shadow: 0 7px 24px #29372a0b; }
-    .board { position: relative; display: grid; grid-template-columns: repeat(8, 1fr); overflow: hidden; aspect-ratio: 1; border-radius: 3px; }
+    .board {
+      --board-light: #f2f2f2;
+      --board-dark: #282828;
+      --board-selected: #c8ea7d;
+      --board-last-light: #dce7c5;
+      --board-last-dark: #83947e;
+      position: relative; display: grid; grid-template-columns: repeat(8, 1fr); overflow: hidden; aspect-ratio: 1; border-radius: 3px;
+    }
     .square {
       position: relative; display: grid; place-items: center; min-width: 0; padding: 0;
       border: 0; border-radius: 0; cursor: pointer; aspect-ratio: 1; line-height: 1;
     }
     .square.light { background: var(--board-light); }
     .square.dark { background: var(--board-dark); }
-    .square.selected { background: #d6e986; }
-    .square.last-move.light { background: #d9e3ac; }
-    .square.last-move.dark { background: #9faf7f; }
+    .square.selected { background: var(--board-selected); }
+    .square.last-move.light { background: var(--board-last-light); }
+    .square.last-move.dark { background: var(--board-last-dark); }
     .square.hint-source { box-shadow: inset 0 0 0 3px #e6bd52; }
     .square.hint-target::after { content: ''; position: absolute; width: 25%; height: 25%; border-radius: 50%; background: #e2b544b8; }
     .square.possible::after { content: ''; position: absolute; width: 21%; height: 21%; border-radius: 50%; background: #263d2c52; }
@@ -252,9 +259,9 @@
     .opening-item.is-learned .opening-progress, .complete-mark { color: var(--lime); }
     .repertoire-foot { border-color: #2b352e; }
     .board-frame { border-color: #303b33; background: #1a211c; box-shadow: 0 15px 45px #00000032; }
-    .square.selected { background: #c8ea7d; }
-    .square.last-move.light { background: #c4d59e; }
-    .square.last-move.dark { background: #71855c; }
+    .square.selected { background: var(--board-selected); }
+    .square.last-move.light { background: var(--board-last-light); }
+    .square.last-move.dark { background: var(--board-last-dark); }
     .square.hint-source { box-shadow: inset 0 0 0 3px #e6bd52; }
     .square.engine-tip-source { box-shadow: inset 0 0 0 3px #f0aa68; }
     .square.engine-tip-target::after { content: ''; position: absolute; width: 25%; height: 25%; border-radius: 50%; background: #f0aa68d9; pointer-events: none; }
@@ -286,6 +293,7 @@
       min-height: 36px; padding: 0 12px; border: 1px solid transparent; border-radius: 5px;
       background: transparent; color: var(--muted); cursor: pointer; font-size: 12px; font-weight: 600; text-decoration: none;
     }
+    .mode-button:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
     .mode-button[aria-pressed="true"] { border-color: #39483c; background: #1b241e; color: var(--ink); }
     .mode-button:hover, .profile-button:hover { border-color: #39483c; color: var(--ink); }
     .profile-button { border-color: #303b33; color: var(--ink); }
@@ -325,6 +333,10 @@
     .workspace.train-mode .repertoire { display: none; }
     .workspace.openings-mode { grid-template-columns: 245px minmax(0, 1fr); }
     .workspace.openings-mode .practice-side { display: none; }
+    .practice-heading-actions { display: flex; align-items: center; gap: 8px; }
+    .catalog-back { min-height: 31px; padding: 0 9px; border: 1px solid #ffffff17; border-radius: 3px; background: transparent; color: var(--muted); cursor: pointer; font-size: 10px; white-space: nowrap; }
+    .catalog-back:hover { border-color: #9dc85888; color: var(--lime); }
+    .catalog-back:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
     .mode-button[aria-current="page"] { border-color: #39483c; background: #1b241e; color: var(--ink); }
     .move-tip { margin-top: 17px; padding: 11px 0 2px; border-top: 1px solid var(--line); }
     .move-tip-label { display: block; margin-bottom: 6px; color: var(--muted); font-family: var(--mono); font-size: 9px; }
@@ -566,6 +578,15 @@
     .move-counter { border-color: #ffffff1a; border-radius: 3px; background: #ffffff05; }
     .board-frame { padding: 9px; border-color: #465348; border-radius: 4px; background: #141c16; box-shadow: 0 25px 70px #0007, 0 0 0 1px #ffffff08; }
     .board { border-radius: 1px; }
+    body[data-board-theme="green"] .board { --board-light: #eeeed2; --board-dark: #769656; --board-selected: #f6f669; --board-last-light: #f5f682; --board-last-dark: #baca44; }
+    body[data-board-theme="blue"] .board { --board-light: #eef2f8; --board-dark: #6b8eb8; --board-selected: #d5e889; --board-last-light: #dce7b9; --board-last-dark: #9daf65; }
+    body[data-board-theme="walnut"] .board { --board-light: #f0d9b5; --board-dark: #b58863; --board-selected: #e7e98b; --board-last-light: #e3d49a; --board-last-dark: #c2a15c; }
+    body[data-board-theme="purple"] .board { --board-light: #f0eafa; --board-dark: #927caf; --board-selected: #e4ec91; --board-last-light: #e4e6b6; --board-last-dark: #b6b975; }
+    body[data-board-theme="ocean"] .board { --board-light: #e0f0f3; --board-dark: #5e96a3; --board-selected: #e5ee8a; --board-last-light: #e6e9b5; --board-last-dark: #aeb963; }
+    body[data-board-theme="rose"] .board { --board-light: #f7e9ed; --board-dark: #b77c88; --board-selected: #e8ed92; --board-last-light: #e8e8b9; --board-last-dark: #b7bc70; }
+    body[data-board-theme="slate"] .board { --board-light: #e9edf2; --board-dark: #748397; --board-selected: #e4ec91; --board-last-light: #e5e8b9; --board-last-dark: #afb779; }
+    body[data-board-theme="sand"] .board { --board-light: #f5efdf; --board-dark: #b6a276; --board-selected: #e7ed91; --board-last-light: #e8e8b5; --board-last-dark: #b6ba70; }
+    body[data-board-theme="emerald"] .board { --board-light: #e7f1e7; --board-dark: #60856c; --board-selected: #e6ef91; --board-last-light: #e5eabb; --board-last-dark: #aeb96f; }
     .square { transition: filter 120ms ease, background-color 140ms ease; }
     .square:hover { filter: brightness(1.11); }
     .next-move { border-color: #ffffff1b; border-radius: 3px; background: #141c16; }
@@ -626,31 +647,86 @@
       .profile-page, .mate-overlay, .mate-overlay::before, .mate-overlay::after, .mate-content, .mate-kings::after,
       .mate-king, .mate-title { animation: none !important; }
     }
+    .topbar { justify-content: flex-start; }
+    .brand { gap: 12px; }
+    .brand-mark { width: 35px; height: 35px; }
+    .brand-name { font-size: 15px; letter-spacing: .08em; }
+    .workspace.openings-mode { display: block; }
+    .workspace.openings-mode .repertoire { display: block; padding: 0; }
+    .workspace.openings-mode .practice,
+    .workspace.openings-mode .practice-side { display: none; }
+    .catalog-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 22px; }
+    .catalog-head h2 { margin: 0; font-size: clamp(24px, 3vw, 32px); letter-spacing: -.04em; }
+    .catalog-head p:last-child { max-width: 520px; margin: 8px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .catalog-action { min-height: 42px; flex: 0 0 auto; padding: 0 16px; border: 1px solid #c0ec7355; border-radius: 4px; background: #c0ec7312; color: var(--lime); cursor: pointer; font-size: 12px; font-weight: 700; transition: background 150ms ease, transform 150ms ease; }
+    .catalog-action:hover { transform: translateY(-1px); background: #c0ec7320; }
+    .catalog-overview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 23px; }
+    .overview-card { position: relative; min-height: 94px; padding: 16px 18px; overflow: hidden; border: 1px solid #ffffff12; border-radius: 4px; background: linear-gradient(130deg, #1a241d, #141a16); }
+    .overview-card::after { position: absolute; right: -15px; bottom: -36px; width: 100px; height: 100px; border: 1px solid #c0ec731c; border-radius: 50%; content: ''; }
+    .overview-card span { display: block; color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .08em; }
+    .overview-card strong { display: block; margin-top: 8px; color: var(--lime); font-family: var(--mono); font-size: 24px; font-weight: 400; }
+    .catalog-controls { display: grid; grid-template-columns: minmax(220px, 1fr) auto; align-items: center; gap: 14px; margin-bottom: 15px; }
+    .catalog-controls .search-wrap { max-width: 420px; margin: 0; }
+    .catalog-controls .search { height: 42px; border-radius: 4px; font-size: 12px; }
+    .side-switch { min-width: 184px; margin: 0; }
+    .side-switch button { min-height: 37px; }
+    .catalog-filters { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 17px; }
+    .family-filters { display: flex; flex-wrap: wrap; gap: 7px; }
+    .filter-chip, .favorites-filter { min-height: 31px; padding: 0 11px; border: 1px solid #ffffff17; border-radius: 99px; background: transparent; color: var(--muted); cursor: pointer; font-size: 10px; transition: color 150ms ease, border-color 150ms ease, background 150ms ease; }
+    .filter-chip:hover, .favorites-filter:hover { border-color: #9dc85888; color: var(--ink); }
+    .filter-chip[aria-pressed="true"], .favorites-filter[aria-pressed="true"] { border-color: #c0ec7355; background: #c0ec7312; color: var(--lime); }
+    .favorites-filter { white-space: nowrap; }
+    .opening-list { max-height: none; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 0; overflow: visible; }
+    .opening-card { position: relative; min-width: 0; min-height: 190px; overflow: hidden; border: 1px solid #ffffff13; border-radius: 4px; background: linear-gradient(145deg, #1a211c, #131915); transition: transform 170ms ease, border-color 170ms ease, background 170ms ease; }
+    .opening-card:hover, .opening-card[aria-current="true"] { transform: translateY(-2px); border-color: #91bb5d86; background: linear-gradient(145deg, #202a22, #151c17); }
+    .opening-card::before { position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: linear-gradient(90deg, var(--lime), transparent 70%); content: ''; opacity: 0; transition: opacity 170ms ease; }
+    .opening-card:hover::before, .opening-card[aria-current="true"]::before { opacity: 1; }
+    .opening-card .opening-item { display: flex; width: 100%; min-height: 188px; flex-direction: column; align-items: stretch; gap: 0; padding: 17px 17px 14px; border: 0; border-radius: 0; background: transparent; color: inherit; text-align: left; text-decoration: none; }
+    .opening-card .opening-item:hover { background: transparent; }
+    .opening-card .opening-item:focus-visible { outline: 2px solid var(--lime); outline-offset: -3px; }
+    .opening-card-top, .opening-card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 9px; }
+    .opening-family { color: #aab79e; font-family: var(--mono); font-size: 8px; letter-spacing: .06em; text-transform: uppercase; }
+    .opening-progress { color: var(--lime); font-family: var(--mono); font-size: 9px; }
+    .opening-card .opening-name { display: block; margin: 18px 0 6px; padding-right: 22px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(19px, 2vw, 24px); font-weight: 600; line-height: 1.1; }
+    .opening-card .opening-desc { min-height: 32px; color: var(--muted); font-size: 10px; line-height: 1.5; }
+    .opening-card-bottom { width: 100%; margin-top: auto; padding-top: 13px; border-top: 1px solid #ffffff12; color: #849186; font-family: var(--mono); font-size: 8px; text-transform: uppercase; }
+    .opening-card-bottom span:last-child { color: var(--lime); }
+    .favorite-button { position: absolute; z-index: 1; top: 13px; right: 12px; display: grid; width: 29px; height: 29px; place-items: center; border: 1px solid #ffffff19; border-radius: 50%; background: #101512a8; color: #a6b0a5; cursor: pointer; font-size: 16px; transition: color 150ms ease, border-color 150ms ease, transform 150ms ease; }
+    .favorite-button:hover { transform: scale(1.08); border-color: #c0ec7380; color: var(--lime); }
+    .favorite-button[aria-pressed="true"] { border-color: #c0ec7355; color: var(--lime); }
+    .repertoire-foot { display: flex; align-items: center; gap: 16px; margin-top: 19px; padding: 14px 0 0; }
+    .repertoire-foot .progress-track { flex: 1; height: 5px; overflow: hidden; border-radius: 9px; background: #2b352e; }
+    .repertoire-foot .progress-track span { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #82b84d, var(--lime)); transition: width 250ms ease; }
+    .empty-list { grid-column: 1 / -1; margin: 0; padding: 34px 20px; border: 1px dashed #39483c; border-radius: 4px; text-align: center; }
+    @media (max-width: 900px) { .opening-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 620px) {
+      .app { padding-right: 17px; padding-left: 17px; }
+      .intro { display: block; padding: 32px 0 23px; }
+      .intro-copy { margin-top: 12px; }
+      .catalog-head { align-items: start; flex-direction: column; gap: 14px; }
+      .catalog-action { width: 100%; }
+      .catalog-overview { gap: 7px; }
+      .overview-card { min-height: 78px; padding: 12px 10px; }
+      .overview-card span { font-size: 8px; }
+      .overview-card strong { font-size: 20px; }
+      .catalog-controls { grid-template-columns: 1fr; }
+      .catalog-controls .search-wrap { max-width: none; }
+      .side-switch { width: 100%; }
+      .catalog-filters { align-items: start; flex-direction: column; }
+      .favorites-filter { align-self: stretch; }
+      .opening-list { grid-template-columns: 1fr; gap: 9px; }
+      .opening-card, .opening-card .opening-item { min-height: 160px; }
+      .opening-card .opening-name { margin-top: 13px; }
+    }
   </style>
 </head>
 <body>
   <div class="app">
     <header class="topbar">
-      <a class="brand" href="#play" aria-label="Opening Lab practice">
+      <a class="brand" href="./index.html" aria-label="Opening Lab dashboard">
         <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         <span class="brand-name">OPENING <span>LAB</span></span>
       </a>
-      <div class="topbar-right">
-        <div class="daily-label" aria-label="Today's goal">
-          <span>Today's goal</span>
-          <div class="daily-track" aria-hidden="true"><div class="daily-fill" id="daily-fill"></div></div>
-          <strong id="daily-count">0 / 5</strong>
-        </div>
-        <nav class="mode-nav" aria-label="Learning navigation">
-          <a class="mode-button" id="train-mode-button" href="#train" aria-current="page">Learn</a>
-          <a class="mode-button" id="openings-mode-button" href="#openings">Lessons</a>
-          <a class="mode-button" id="play-mode-button" href="#play">Practice</a>
-        </nav>
-        <a class="profile-button" id="profile-button" href="./profile.html" aria-label="Open profile">
-          <span class="header-avatar" id="header-avatar" aria-hidden="true">OP</span>
-          <span id="header-profile-name">Profile</span><span class="trophy-count" id="header-trophy-count">0</span>
-        </a>
-      </div>
     </header>
 
     <main>
@@ -664,20 +740,41 @@
 
       <div class="workspace train-mode" id="workspace">
         <aside class="repertoire" id="repertoire" aria-label="Opening repertoire">
-          <div class="section-heading">
-            <h2>My repertoire</h2>
-            <span class="count" id="repertoire-count">18 LINES</span>
+          <div class="catalog-head">
+            <div>
+              <p class="eyebrow">THE OPENING LIBRARY · <span id="repertoire-count">18 / 18 LINES</span></p>
+              <h2>Find a line worth learning.</h2>
+              <p>Explore proven openings, save the ones you like, and build a repertoire that feels like yours.</p>
+            </div>
+            <button class="catalog-action" id="random-opening" type="button">Surprise me <span aria-hidden="true">↗</span></button>
           </div>
-          <div class="side-switch" id="side-switch" role="group" aria-label="Choose a side">
-            <button type="button" data-side="w" aria-pressed="true">White</button>
-            <button type="button" data-side="b" aria-pressed="false">Black</button>
+          <div class="catalog-overview" aria-label="Repertoire overview">
+            <div class="overview-card"><span>Opening lines</span><strong id="catalog-total">18</strong></div>
+            <div class="overview-card"><span id="overview-side">Mastered · White</span><strong id="catalog-mastered">0</strong></div>
+            <div class="overview-card"><span>Saved for later</span><strong id="catalog-saved">0</strong></div>
           </div>
-          <label class="search-wrap">
-            <span class="sr-only">Search openings</span>
-            <input id="opening-search" class="search" type="search" placeholder="Search openings" autocomplete="off">
-          </label>
+          <div class="catalog-controls">
+            <label class="search-wrap">
+              <span class="sr-only">Search openings</span>
+              <input id="opening-search" class="search" type="search" placeholder="Search by opening or idea..." autocomplete="off">
+            </label>
+            <div class="side-switch" id="side-switch" role="group" aria-label="Choose a side">
+              <button type="button" data-side="w" aria-pressed="true">White</button>
+              <button type="button" data-side="b" aria-pressed="false">Black</button>
+            </div>
+          </div>
+          <div class="catalog-filters">
+            <div class="family-filters" role="group" aria-label="Filter by opening family">
+              <button class="filter-chip" type="button" data-family-filter="all" aria-pressed="true">All lines</button>
+              <button class="filter-chip" type="button" data-family-filter="open" aria-pressed="false">Open</button>
+              <button class="filter-chip" type="button" data-family-filter="semi-open" aria-pressed="false">Semi-open</button>
+              <button class="filter-chip" type="button" data-family-filter="closed" aria-pressed="false">Closed</button>
+              <button class="filter-chip" type="button" data-family-filter="flank" aria-pressed="false">Flank</button>
+            </div>
+            <button class="favorites-filter" id="favorites-filter" type="button" aria-pressed="false">♡ Saved only</button>
+          </div>
           <div id="opening-list" class="opening-list" aria-label="Opening list"></div>
-          <div class="repertoire-foot"><strong id="learned-count">0 / 18</strong> openings mastered</div>
+          <div class="repertoire-foot"><span><strong id="learned-count">0 / 18</strong> lines mastered</span><div class="progress-track" role="progressbar" aria-label="Opening mastery" aria-valuemin="0" aria-valuemax="18" aria-valuenow="0"><span id="catalog-progress"></span></div></div>
         </aside>
 
         <section class="practice" aria-label="Opening lesson practice">
@@ -687,7 +784,10 @@
               <h2 class="practice-title" id="opening-title">Italian Opening</h2>
               <p class="practice-subtitle" id="opening-subtitle">Classical fight for the center</p>
             </div>
-            <span class="move-counter" id="move-counter">MOVE 1 OF 3</span>
+            <div class="practice-heading-actions">
+              <button class="catalog-back" id="back-to-openings" type="button">← All openings</button>
+              <span class="move-counter" id="move-counter">MOVE 1 OF 3</span>
+            </div>
           </div>
 
           <div class="board-frame">
@@ -805,6 +905,19 @@
               <p class="settings-feedback" id="settings-feedback" aria-live="polite"></p>
               <label class="profile-label" for="theme-select">Learning space theme</label>
               <select id="theme-select" class="theme-select"><option value="dark">Carbon / lime</option><option value="light">Paper / forest</option><option value="moss">Moss / gold</option></select>
+              <label class="profile-label" for="board-theme-select">Chessboard style</label>
+              <select id="board-theme-select" class="theme-select">
+                <option value="classic">Classic / black &amp; white</option>
+                <option value="green">Green &amp; white</option>
+                <option value="blue">Blue &amp; white</option>
+                <option value="walnut">Walnut</option>
+                <option value="purple">Lavender</option>
+                <option value="ocean">Ocean</option>
+                <option value="rose">Rose</option>
+                <option value="slate">Slate</option>
+                <option value="sand">Sand</option>
+                <option value="emerald">Emerald</option>
+              </select>
             </form>
             <div class="profile-note"><span class="note-mark" aria-hidden="true">i</span><p>Your skill rating updates after each practice session. The first 30 sessions help set your starting level.</p></div>
             <button class="profile-return" id="profile-return" type="button">← Back to learning</button>
@@ -920,11 +1033,16 @@
     const storageKey = 'debyutnaya-progress-v1';
     const botRecordKey = 'opening-lab-bot-record-v1';
     const profileSettingsKey = 'opening-lab-profile-settings-v1';
+    const favoritesKey = 'opening-lab-favorites-v1';
+    const boardThemeNames = ['classic', 'green', 'blue', 'walnut', 'purple', 'ocean', 'rose', 'slate', 'sand', 'emerald'];
     const todayKey = new Date().toISOString().slice(0, 10);
     const defaultProgress = { learned: [], completedToday: 0, date: todayKey };
 
     let progress = loadProgress();
     let side = 'w';
+    let familyFilter = 'all';
+    let favoritesOnly = false;
+    let favoriteOpenings = loadFavorites();
     let currentOpening = openings[0];
     let moveIndex = 0;
     let selectedSquare = null;
@@ -980,11 +1098,12 @@
         return {
           name: typeof saved?.name === 'string' && saved.name.trim() ? saved.name.trim().slice(0, 24) : 'Opening Learner',
           theme: ['dark', 'light', 'moss'].includes(saved?.theme) ? saved.theme : 'dark',
+          boardTheme: boardThemeNames.includes(saved?.boardTheme) ? saved.boardTheme : 'classic',
           showMoveTips: saved?.showMoveTips === true,
           avatar: typeof saved?.avatar === 'string' && /^data:image\/(jpeg|png|webp);base64,/.test(saved.avatar) ? saved.avatar : ''
         };
       } catch {
-        return { name: 'Opening Learner', theme: 'dark', showMoveTips: false, avatar: '' };
+        return { name: 'Opening Learner', theme: 'dark', boardTheme: 'classic', showMoveTips: false, avatar: '' };
       }
     }
 
@@ -994,6 +1113,10 @@
 
     function applyTheme() {
       document.body.dataset.theme = profileSettings.theme;
+    }
+
+    function applyBoardTheme() {
+      document.body.dataset.boardTheme = profileSettings.boardTheme;
     }
 
     function loadBotRecord() {
@@ -1031,6 +1154,19 @@
       try { localStorage.setItem(storageKey, JSON.stringify(progress)); } catch { /* Storage may be disabled. */ }
     }
 
+    function loadFavorites() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(favoritesKey));
+        return new Set(Array.isArray(saved) ? saved.filter((id) => openings.some((opening) => opening.id === id)) : []);
+      } catch {
+        return new Set();
+      }
+    }
+
+    function saveFavorites() {
+      try { localStorage.setItem(favoritesKey, JSON.stringify([...favoriteOpenings])); } catch { /* Storage may be disabled. */ }
+    }
+
     function initialPosition() {
       const board = {};
       const backRank = ['r', 'n', 'b', 'q', 'k', 'b', 'n', 'r'];
@@ -1048,12 +1184,13 @@
     }
 
     function renderAll() {
-      if (appMode === 'train' || appMode === 'openings') {
+      if (appMode === 'train') {
         renderOpenings();
         renderBoard();
-        renderHeader();
         renderMoves();
         renderPracticeInfo();
+      } else if (appMode === 'openings') {
+        renderOpenings();
       } else if (appMode === 'play') {
         renderGameInfo();
         renderBoard();
@@ -1066,26 +1203,67 @@
 
     function renderOpenings() {
       const query = document.getElementById('opening-search').value.trim().toLocaleLowerCase('en');
-      const filtered = openings.filter((opening) => (opening.name + ' ' + opening.family).toLocaleLowerCase('en').includes(query));
+      const filtered = getFilteredOpenings(query);
       const list = document.getElementById('opening-list');
       list.innerHTML = '';
       for (const opening of filtered) {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'opening-item' + (isLearned(opening) ? ' is-learned' : '');
-        button.setAttribute('aria-current', String(opening.id === currentOpening.id));
-        button.setAttribute('aria-label', opening.name + (isLearned(opening) ? ', mastered' : ''));
-        button.innerHTML = '<span class="opening-marker" aria-hidden="true"></span><span><span class="opening-name"></span><span class="opening-desc"></span></span><span class="opening-progress">' + (isLearned(opening) ? '<span class="complete-mark" aria-hidden="true">✓</span>' : '· · ·') + '</span>';
-        button.querySelector('.opening-name').textContent = opening.short;
-        button.querySelector('.opening-desc').textContent = opening.family;
-        button.addEventListener('click', () => selectOpening(opening));
-        list.append(button);
+        const mastered = isLearned(opening);
+        const card = document.createElement('article');
+        card.className = 'opening-card';
+        card.setAttribute('aria-current', String(opening.id === currentOpening.id));
+
+        const openingLink = document.createElement('a');
+        openingLink.className = 'opening-item';
+        openingLink.href = '#opening/' + encodeURIComponent(opening.id);
+        openingLink.setAttribute('aria-label', 'Study ' + opening.name + (mastered ? ', mastered' : ''));
+        openingLink.innerHTML = '<span class="opening-card-top"><span class="opening-family"></span><span class="opening-progress"></span></span><span class="opening-name"></span><span class="opening-desc"></span><span class="opening-card-bottom"><span></span><span>Study line →</span></span>';
+        openingLink.querySelector('.opening-family').textContent = opening.family;
+        openingLink.querySelector('.opening-progress').textContent = mastered ? '✓ MASTERED' : 'NEW LINE';
+        openingLink.querySelector('.opening-name').textContent = opening.name;
+        openingLink.querySelector('.opening-desc').textContent = opening.subtitle;
+        openingLink.querySelector('.opening-card-bottom span:first-child').textContent = (opening.moves.length / 2) + ' moves · ' + opening.moves.length + ' plies';
+
+        const favoriteButton = document.createElement('button');
+        favoriteButton.type = 'button';
+        favoriteButton.className = 'favorite-button';
+        favoriteButton.setAttribute('aria-pressed', String(favoriteOpenings.has(opening.id)));
+        favoriteButton.setAttribute('aria-label', (favoriteOpenings.has(opening.id) ? 'Remove ' : 'Save ') + opening.name + (favoriteOpenings.has(opening.id) ? ' from saved openings' : ' to saved openings'));
+        favoriteButton.textContent = favoriteOpenings.has(opening.id) ? '♥' : '♡';
+        favoriteButton.addEventListener('click', () => {
+          if (favoriteOpenings.has(opening.id)) favoriteOpenings.delete(opening.id);
+          else favoriteOpenings.add(opening.id);
+          saveFavorites();
+          renderOpenings();
+        });
+
+        card.append(openingLink, favoriteButton);
+        list.append(card);
       }
       if (filtered.length === 0) list.innerHTML = '<p class="empty-list">No openings found. Try another search.</p>';
-      document.getElementById('repertoire-count').textContent = String(filtered.length).padStart(2, '0') + ' OPENINGS';
+      document.getElementById('repertoire-count').textContent = filtered.length + ' / ' + openings.length + ' LINES';
+      document.getElementById('catalog-total').textContent = openings.length;
       const learned = openings.filter((opening) => isLearned(opening)).length;
       document.getElementById('learned-count').textContent = learned + ' / ' + openings.length;
+      document.getElementById('catalog-mastered').textContent = learned;
+      document.getElementById('catalog-saved').textContent = favoriteOpenings.size;
+      document.getElementById('overview-side').textContent = 'Mastered · ' + (side === 'w' ? 'White' : 'Black');
+      document.getElementById('catalog-progress').style.width = (learned / openings.length * 100) + '%';
+      document.querySelector('.repertoire-foot .progress-track').setAttribute('aria-valuenow', String(learned));
+      document.getElementById('random-opening').disabled = filtered.length === 0;
+      document.querySelectorAll('[data-family-filter]').forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.dataset.familyFilter === familyFilter));
+      });
+      document.getElementById('favorites-filter').setAttribute('aria-pressed', String(favoritesOnly));
       document.querySelectorAll('#side-switch button').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.side === side)));
+    }
+
+    function getFilteredOpenings(query = document.getElementById('opening-search').value.trim().toLocaleLowerCase('en')) {
+      const familyNames = { open: 'Open positions', 'semi-open': 'Semi-open positions', closed: 'Closed positions', flank: 'Flank openings' };
+      return openings.filter((opening) =>
+        (opening.name + ' ' + opening.family + ' ' + opening.subtitle + ' ' + opening.idea).toLocaleLowerCase('en').includes(query)
+        && (familyFilter === 'all' || opening.family === familyNames[familyFilter])
+        && (!favoritesOnly || favoriteOpenings.has(opening.id))
+      );
     }
 
     function renderBoard() {
@@ -1121,6 +1299,8 @@
             image.className = 'piece ' + (piece[0] === 'w' ? 'white' : 'black');
             image.src = './pieces/' + pieceAssets[piece];
             image.alt = '';
+            image.loading = 'lazy';
+            image.decoding = 'async';
             image.draggable = false;
             image.setAttribute('aria-hidden', 'true');
             square.append(image);
@@ -1227,17 +1407,6 @@
       return files[fileIndex] + (rankIndex + 1);
     }
 
-    function renderHeader() {
-      document.getElementById('daily-count').textContent = Math.min(progress.completedToday, 5) + ' / 5';
-      document.getElementById('daily-fill').style.width = Math.min(progress.completedToday / 5, 1) * 100 + '%';
-      document.getElementById('header-profile-name').textContent = 'Profile';
-      const avatar = document.getElementById('header-avatar');
-      avatar.textContent = profileSettings.avatar ? '' : playerInitials();
-      avatar.style.backgroundImage = profileSettings.avatar ? 'url(' + JSON.stringify(profileSettings.avatar) + ')' : 'none';
-      avatar.style.backgroundSize = 'cover';
-      avatar.style.backgroundPosition = 'center';
-    }
-
     function renderMoves() {
       const strip = document.getElementById('move-strip');
       strip.innerHTML = '';
@@ -1307,8 +1476,6 @@
       document.getElementById('games-played').textContent = botRecord.gamesPlayed;
       document.getElementById('games-won').textContent = botRecord.wins;
       document.getElementById('games-drawn').textContent = botRecord.draws;
-      document.getElementById('header-trophy-count').textContent = botRecord.trophies.length;
-      document.getElementById('header-profile-name').textContent = 'Profile';
     }
 
     function renderGameInfo() {
@@ -1382,10 +1549,7 @@
       document.getElementById('workspace').classList.toggle('openings-mode', browsingOpenings);
       document.getElementById('training-panel').hidden = playing;
       document.getElementById('game-panel').hidden = !playing;
-      document.getElementById('train-mode-button').setAttribute('aria-current', String(mode === 'train' ? 'page' : 'false'));
-      document.getElementById('openings-mode-button').setAttribute('aria-current', String(browsingOpenings ? 'page' : 'false'));
-      document.getElementById('play-mode-button').setAttribute('aria-current', String(playing ? 'page' : 'false'));
-      document.getElementById('profile-button').setAttribute('aria-current', String(viewingProfile));
+      document.getElementById('back-to-openings').hidden = playing;
       if (viewingProfile) {
         if (profileAnimationFrame !== null) {
           window.cancelAnimationFrame(profileAnimationFrame);
@@ -1400,7 +1564,6 @@
         ? 'Choose a challenge from 400 to 2400. Learn from each position and track your progress.'
         : browsingOpenings ? 'Explore 18 openings, choose a side, and study each move on the board.'
           : 'Study your selected line and sharpen your understanding of each position.';
-      document.getElementById('profile-button').setAttribute('aria-current', 'false');
       renderAll();
     }
 
@@ -1916,8 +2079,6 @@
     function renderProfilePage() {
       document.getElementById('profile-title').textContent = profileSettings.name;
       document.getElementById('profile-avatar').textContent = playerInitials();
-      document.getElementById('header-profile-name').textContent = profileSettings.name;
-      document.getElementById('header-avatar').textContent = playerInitials();
       document.getElementById('profile-rank').textContent = botRecord.gamesPlayed < 30
         ? ratingRank(botRecord.rating) + ' · ' + (30 - botRecord.gamesPlayed) + ' level-setting sessions left'
         : ratingRank(botRecord.rating);
@@ -1929,6 +2090,7 @@
       document.getElementById('profile-trophies').textContent = botRecord.trophies.length;
       document.getElementById('player-name').value = profileSettings.name;
       document.getElementById('theme-select').value = profileSettings.theme;
+      document.getElementById('board-theme-select').value = profileSettings.boardTheme;
       const achievements = achievementDefinitions();
       const unlockedCount = achievements.filter((item) => item.unlocked).length;
       document.getElementById('achievement-count').textContent = unlockedCount + ' / ' + achievements.length;
@@ -2146,9 +2308,13 @@
     }
 
     function selectOpening(opening) {
-      if (opening.id === currentOpening.id) return;
+      const route = '#opening/' + encodeURIComponent(opening.id);
+      if (window.location.hash !== route) {
+        window.history.pushState({ mode: 'opening', openingId: opening.id }, '', route);
+      }
       currentOpening = opening;
       resetLine();
+      setAppMode('train', false);
     }
 
     function handleSquareClick(event) {
@@ -2192,6 +2358,22 @@
       renderOpenings();
     });
     document.getElementById('opening-search').addEventListener('input', renderOpenings);
+    document.getElementById('back-to-openings').addEventListener('click', () => setAppMode('openings'));
+    document.querySelector('.family-filters').addEventListener('click', (event) => {
+      const button = event.target.closest('button[data-family-filter]');
+      if (!button) return;
+      familyFilter = button.dataset.familyFilter;
+      renderOpenings();
+    });
+    document.getElementById('favorites-filter').addEventListener('click', () => {
+      favoritesOnly = !favoritesOnly;
+      renderOpenings();
+    });
+    document.getElementById('random-opening').addEventListener('click', () => {
+      const candidates = getFilteredOpenings();
+      if (candidates.length === 0) return;
+      selectOpening(candidates[Math.floor(Math.random() * candidates.length)]);
+    });
     document.getElementById('reset-button').addEventListener('click', () => appMode === 'play' ? startNewGame() : resetLine());
     document.getElementById('flip-button').addEventListener('click', () => { boardFlipped = !boardFlipped; renderBoard(); });
     document.getElementById('hint-button').addEventListener('click', () => {
@@ -2231,18 +2413,26 @@
       boardFlipped = selectedGameSide === 'b';
       renderAll();
     });
-    document.getElementById('header-avatar').style.backgroundImage = profileSettings.avatar ? 'url(' + JSON.stringify(profileSettings.avatar) + ')' : 'none';
-    document.getElementById('header-avatar').style.backgroundSize = 'cover';
-    document.getElementById('header-avatar').style.backgroundPosition = 'center';
-    document.getElementById('header-avatar').textContent = profileSettings.avatar ? '' : playerInitials();
     document.getElementById('profile-return').addEventListener('click', () => setAppMode(previousAppMode));
     window.addEventListener('hashchange', () => {
       const requestedMode = window.location.hash.slice(1);
       if (requestedMode === 'profile') {
-        window.location.replace('./profile.html');
+        window.location.replace('./index.html');
         return;
       }
-      setAppMode(['train', 'openings', 'play'].includes(requestedMode) ? requestedMode : 'play', false);
+      if (requestedMode.startsWith('opening/')) {
+        const openingId = requestedMode.slice('opening/'.length);
+        const opening = openings.find((item) => item.id === openingId);
+        if (opening) {
+          currentOpening = opening;
+          resetLine();
+          setAppMode('train', false);
+        } else {
+          setAppMode('openings', false);
+        }
+        return;
+      }
+      setAppMode(['train', 'openings', 'play'].includes(requestedMode) ? requestedMode : 'openings', false);
     });
     document.getElementById('profile-form').addEventListener('submit', (event) => {
       event.preventDefault();
@@ -2261,6 +2451,11 @@
       profileSettings.theme = event.target.value;
       saveProfileSettings();
       applyTheme();
+    });
+    document.getElementById('board-theme-select').addEventListener('change', (event) => {
+      profileSettings.boardTheme = event.target.value;
+      saveProfileSettings();
+      applyBoardTheme();
     });
     boardElement.addEventListener('click', handleSquareClick);
     boardElement.addEventListener('contextmenu', (event) => event.preventDefault());
@@ -2282,11 +2477,15 @@
     });
 
     applyTheme();
+    applyBoardTheme();
     initializeEngine();
     renderBotRecord();
     const requestedMode = window.location.hash.slice(1);
-    if (requestedMode === 'profile') window.location.replace('./profile.html');
-    const initialMode = ['train', 'openings', 'play'].includes(requestedMode) ? requestedMode : 'play';
+    if (requestedMode === 'profile') window.location.replace('./index.html');
+    const openingRoute = requestedMode.startsWith('opening/') ? requestedMode.slice('opening/'.length) : '';
+    const routedOpening = openings.find((opening) => opening.id === openingRoute);
+    if (routedOpening) currentOpening = routedOpening;
+    const initialMode = routedOpening ? 'train' : ['train', 'openings', 'play'].includes(requestedMode) ? requestedMode : 'openings';
     setAppMode(initialMode, false);
   </script>
 </body>

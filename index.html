@@ -4,10 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#161512">
-  <title>Connectly | Chess Openings &amp; Traps</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <title>Opening Lab | Chess Openings &amp; Traps</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <style>
     :root {
       color-scheme: dark;
@@ -413,6 +411,28 @@
       .creator-banner { align-items: start; flex-wrap: wrap; }
       .creator-banner a { margin-left: 41px; }
     }
+    body { line-height: 1.55; }
+    .landing-actions .header-link, .landing-actions .button, .header-links .header-link { min-height: 44px; padding-inline: 12px; font-size: 12px; }
+    .player-copy span, .summary-top, .summary-card small, .action-card span:last-child, .activity-copy span,
+    .recent-card span, .division span, .progress-row, .text-link { font-size: 12px; line-height: 1.5; }
+    .action-card strong, .activity-copy strong, .recent-card strong { font-size: 13px; }
+    .activity-copy { min-height: 78px; }
+    .side-link, .side-link.small { width: 44px; min-height: 44px; }
+    .button { min-height: 46px; }
+    .feature p { font-size: 13px; line-height: 1.65; }
+    @media (max-width: 600px) {
+      .landing-header { flex-wrap: wrap; gap: 8px; padding-block: 10px; }
+      .landing-header .brand { flex-basis: 100%; }
+      .landing-actions { flex: 0 0 100%; flex-wrap: wrap; justify-content: flex-start; gap: 5px; }
+      .landing-actions .header-link, .landing-actions .button { min-height: 44px; padding-inline: 10px; font-size: 12px; }
+      .dashboard-header { align-items: flex-start; flex-direction: column; gap: 10px; padding: 14px 0; }
+      .header-links { flex-wrap: wrap; gap: 5px; }
+      .header-links .header-link { min-height: 44px; padding-inline: 10px; font-size: 12px; }
+      .side-link, .side-link.small { width: 44px; min-height: 44px; }
+      .summary-card { padding: 12px; }
+      .activity-grid { gap: 10px; }
+      .activity-copy { padding: 10px; }
+    }
   </style>
 </head>
 <body>
@@ -420,10 +440,11 @@
     <header class="landing-header">
       <a class="brand" href="./index.html" aria-label="Opening Lab home">
         <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        <span>CONNECTLY <span>— Chess Openings &amp; Traps</span></span>
+        <span>OPENING LAB <span>— Chess Openings &amp; Traps</span></span>
       </a>
       <div class="landing-actions">
         <a class="header-link" href="./learning.html#puzzles">Play Puzzles</a>
+        <a class="header-link" href="./learning.html#play">Play Stockfish</a>
         <a class="header-link" href="./learning.html?mode=rush#puzzles">Trap Rush</a>
         <a class="header-link" href="./learning.html#openings">Opening Explorer</a>
         <button class="header-link" type="button" data-customize-open>Customize</button>
@@ -449,7 +470,7 @@
         </div>
         <div class="hero-game">
           <div class="hero-game-top"><span class="live-indicator"><i></i> PLAYABLE TRAP</span><span class="hero-rating">OPENING TRAP · 900</span></div>
-          <figure class="hero-photo" aria-hidden="true"><img src="./chess-study.jpg" alt="" fetchpriority="high"></figure>
+          <figure class="hero-photo" aria-hidden="true"><img src="./chess-study.jpg" alt="" fetchpriority="high" decoding="async"></figure>
           <div class="preview-wrap" aria-label="Interactive chess puzzle">
             <div class="preview-board" id="hero-board" role="grid" aria-label="Find checkmate in one move"></div>
             <div class="preview-caption"><strong>Can you spot the trap?</strong><span>WHITE TO MOVE</span></div>

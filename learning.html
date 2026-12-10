@@ -4,10 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#161512">
-  <title>Connectly | Chess Openings &amp; Traps</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <title>Opening Lab | Chess Openings &amp; Traps</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <style>
     :root {
       color-scheme: dark;
@@ -887,6 +885,31 @@
       .practice-side { padding: 13px; }
       .catalog-head { padding: 15px; }
     }
+    body { line-height: 1.55; }
+    .mode-button, .profile-button { min-height: 44px; padding-inline: 13px; font-size: 12px; }
+    .mode-nav { scrollbar-width: thin; }
+    .opening-name, .practice-subtitle, .next-copy, .study-note p, .repertoire-foot,
+    .catalog-head p:last-child, .opening-card .opening-desc, .puzzle-choice small { font-size: 12px; line-height: 1.55; }
+    .opening-card .opening-name { font-size: clamp(20px, 2vw, 24px); }
+    .opening-family, .opening-progress, .opening-card-bottom span { font-size: 10px; }
+    .opening-item { min-height: 64px; }
+    .catalog-controls .search, .search { min-height: 48px; font-size: 16px; }
+    .side-switch button { min-height: 44px; font-size: 13px; }
+    .filter-chip, .favorites-filter { min-height: 42px; padding-inline: 13px; font-size: 12px; }
+    .favorite-button { width: 40px; height: 40px; }
+    .opening-card .opening-name { padding-right: 44px; }
+    .text-button, .hint-button, .again-button, .game-start, .puzzle-action, .catalog-action { min-height: 44px; font-size: 13px; }
+    .text-button { padding-inline: 12px; }
+    .stat-label, .side-label, .feedback { font-size: 12px; }
+    .customize-content .theme-select { min-height: 46px; font-size: 16px; }
+    .customize-check { min-height: 44px; font-size: 13px; }
+    .customize-check input { width: 20px; height: 20px; }
+    @media (max-width: 700px) {
+      .mode-nav { gap: 4px; }
+      .mode-button, .profile-button { min-height: 44px; padding-inline: 12px; font-size: 12px; }
+      .workspace { gap: 24px; }
+      .opening-card, .opening-card .opening-item { min-height: 176px; }
+    }
   </style>
 </head>
 <body>
@@ -894,9 +917,10 @@
     <header class="topbar">
       <a class="brand" href="./index.html" aria-label="Opening Lab dashboard">
         <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        <span class="brand-name">CONNECTLY <span>— Chess Openings &amp; Traps</span></span>
+        <span class="brand-name">OPENING LAB <span>— Chess Openings &amp; Traps</span></span>
       </a>
       <nav class="mode-nav" aria-label="Learning pages">
+        <a class="mode-button" href="#play" data-page="play">Play Stockfish</a>
         <a class="mode-button" href="#puzzles" data-page="puzzles">Play Puzzles</a>
         <button class="mode-button" type="button" id="trap-rush-nav">Trap Rush</button>
         <a class="mode-button" href="#openings" data-page="openings">Opening Explorer</a>
@@ -913,7 +937,7 @@
         </div>
         <div class="intro-aside">
           <p class="intro-copy" id="intro-copy">Build a repertoire you can trust. Practice each move, learn the idea behind it, and make every opening feel familiar.</p>
-          <figure class="intro-art" aria-hidden="true"><img src="./chess-study.jpg" alt="" fetchpriority="high"></figure>
+          <figure class="intro-art" aria-hidden="true"><img src="./chess-study.jpg" alt="" fetchpriority="high" decoding="async"></figure>
         </div>
       </section>
 
@@ -2245,6 +2269,7 @@
       const browsingOpenings = mode === 'openings';
       const solvingPuzzles = mode === 'puzzles';
       const viewingProfile = mode === 'profile';
+      if (playing && !engineWorker && !engineFailed) initializeEngine();
       document.getElementById('workspace').hidden = viewingProfile;
       document.getElementById('profile-page').hidden = !viewingProfile;
       document.getElementById('intro').hidden = viewingProfile;
@@ -2289,6 +2314,8 @@
     }
 
     function initializeEngine() {
+      if (engineWorker || engineFailed) return;
+      setEngineStatus('Loading your AI tutor…');
       try {
         engineWorker = new Worker('./engine/stockfish-19-lite-single.js');
         engineWorker.addEventListener('message', (event) => handleEngineMessage(String(event.data)));
@@ -2828,9 +2855,8 @@
         const image = document.createElement('img');
         image.src = './pieces/' + achievement.piece;
         image.alt = '';
-        image.loading = 'eager';
+        image.loading = 'lazy';
         image.decoding = 'async';
-        image.fetchPriority = 'high';
         image.addEventListener('error', () => {
           const fallback = document.createElement('span');
           fallback.className = 'piece-fallback white-piece';
@@ -3358,7 +3384,6 @@
     puzzleXp = loadPuzzleXp();
     applyTheme();
     applyBoardTheme();
-    initializeEngine();
     renderBotRecord();
     const requestedMode = window.location.hash.slice(1);
     const openingRoute = requestedMode.startsWith('opening/') ? requestedMode.slice('opening/'.length) : '';

@@ -5,9 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0c110e">
   <title>Profile | Opening Lab</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <style>
     :root {
       color-scheme: dark;
@@ -259,6 +257,24 @@
       body[data-theme="moss"] .profile-hero { background-image: linear-gradient(90deg, #211f18 0%, #171a16e8 58%, #171a1655 100%), url("./chess-study.jpg"); }
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+    body { font-size: 15px; line-height: 1.55; }
+    .page-nav a, .back-link { min-height: 44px; padding-inline: 14px; font-size: 12px; }
+    .form-label { margin-top: 20px; font-size: 13px; }
+    .name-row input, .theme-select { height: 48px; font-size: 16px; }
+    .save-button { min-height: 48px; padding-inline: 16px; font-size: 13px; }
+    .avatar-edit { width: 40px; height: 40px; }
+    .rank-line, .rating-change, .profile-note, .achievement-progress label, .achievement-progress output { font-size: 12px; line-height: 1.55; }
+    .summary-item span { font-size: 10px; line-height: 1.4; }
+    .achievement-copy h3, .trophy h3 { font-size: 13px; }
+    .achievement-copy p, .trophy p { font-size: 12px; line-height: 1.5; }
+    .clear-photo { min-height: 44px; font-size: 12px; }
+    .page-nav a { flex: 0 0 auto; }
+    @media (max-width: 650px) {
+      .page-nav { width: 100%; }
+      .page-nav a { min-height: 44px; }
+      .summary-item { min-height: 72px; }
+      .summary-item span { font-size: 9px; }
+    }
   </style>
 </head>
 <body>
@@ -480,9 +496,8 @@
         const image = document.createElement('img');
         image.src = './pieces/' + achievement.piece;
         image.alt = '';
-        image.loading = 'eager';
+        image.loading = 'lazy';
         image.decoding = 'async';
-        image.fetchPriority = 'high';
         image.addEventListener('error', () => {
           const fallback = document.createElement('span');
           fallback.className = 'piece-fallback';
@@ -529,9 +544,8 @@
         const image = document.createElement('img');
         image.src = './pieces/trophy.svg';
         image.alt = '';
-        image.loading = 'eager';
+        image.loading = 'lazy';
         image.decoding = 'async';
-        image.fetchPriority = 'high';
         image.addEventListener('error', () => {
           const fallback = document.createElement('span');
           fallback.className = 'trophy-fallback';

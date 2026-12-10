@@ -11,7 +11,8 @@ export default defineConfig({
       input: {
         home: resolve(root, 'index.html'),
         main: resolve(root, 'learning.html'),
-        profile: resolve(root, 'profile.html')
+        profile: resolve(root, 'profile.html'),
+        croissant: resolve(root, 'croissant/index.html')
       }
     }
   }

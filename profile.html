@@ -150,6 +150,33 @@
       .achievement-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .achievement-art { height: 112px; }
     }
+    .topbar { animation: profile-arrive 580ms cubic-bezier(.2,.8,.2,1) both; }
+    .main { animation: profile-arrive 760ms 90ms cubic-bezier(.2,.8,.2,1) both; }
+    .profile-hero {
+      background-image: linear-gradient(90deg, #18231b 0%, #111813e8 47%, #11181377 100%), url("./chess-study.jpg");
+      background-position: center, 68% 48%;
+      background-size: cover;
+      animation: profile-arrive 760ms 90ms cubic-bezier(.2,.8,.2,1) both, profile-pan 24s 800ms ease-in-out infinite alternate;
+    }
+    .summary-item { animation: profile-arrive 500ms both; }
+    .summary-item:nth-child(2) { animation-delay: 70ms; }
+    .summary-item:nth-child(3) { animation-delay: 140ms; }
+    .summary-item:nth-child(4) { animation-delay: 210ms; }
+    .summary-item:nth-child(5) { animation-delay: 280ms; }
+    .achievement-card { animation: profile-arrive 520ms both; }
+    .achievement-card:nth-child(3n + 2) { animation-delay: 70ms; }
+    .achievement-card:nth-child(3n) { animation-delay: 140ms; }
+    .trophy { transition: transform 220ms ease, border-color 220ms ease, background 220ms ease; }
+    .trophy-icon img { transition: transform 220ms ease; }
+    .trophy:hover .trophy-icon img { transform: rotateY(0) translateY(-3px) scale(1.08); }
+    @keyframes profile-arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes profile-pan { from { background-position: center, 68% 48%; } to { background-position: center, 76% 52%; } }
+    @media (max-width: 700px) {
+      .profile-hero { background-image: linear-gradient(90deg, #151d17 0%, #151d17e8 58%, #151d1785 100%), url("./chess-study.jpg"); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .topbar, .main, .profile-hero, .summary-item, .achievement-card { animation: none !important; }
+    }
     @media (max-width: 650px) {
       .shell { width: calc(100% - 32px); }
       .topbar { min-height: 66px; }
@@ -182,6 +209,55 @@
       .rating strong { font-size: 33px; }
       .summary-item { display: grid; align-content: center; gap: 3px; }
     }
+    .topbar { gap: 18px; }
+    .page-nav { display: flex; flex: 1; align-items: center; justify-content: center; gap: 4px; }
+    .page-nav a { min-height: 34px; display: inline-flex; align-items: center; padding: 0 11px; border: 1px solid transparent; color: var(--muted); font-size: 10px; text-decoration: none; transition: background 150ms ease, border-color 150ms ease, color 150ms ease; }
+    .page-nav a:hover, .page-nav a[aria-current="page"] { border-color: #c8ef7835; background: #c8ef780d; color: var(--lime); }
+    .back-link { flex: 0 0 auto; border-radius: 3px; }
+    .main { padding-top: clamp(32px, 5vw, 58px); }
+    .profile-hero { min-height: 270px; padding: 38px clamp(22px, 4vw, 54px); border-radius: 4px; background: radial-gradient(ellipse at 82% 50%, #c8ef781c, transparent 37%), linear-gradient(118deg, #1d2b20, #101612 70%); box-shadow: 0 24px 70px #0003; }
+    .avatar-wrap { flex-basis: 104px; width: 104px; height: 104px; padding: 4px; border: 1px solid #c8ef7855; border-radius: 50%; box-shadow: 0 0 36px #c8ef7812; }
+    .avatar { border: 0; border-radius: 50%; }
+    .avatar-edit { right: -3px; bottom: -3px; border-radius: 50%; }
+    .rank-line { font-size: 12px; }
+    .rating strong { text-shadow: 0 0 30px #c8ef7828; }
+    .summary { border-color: #ffffff24; }
+    .summary-item { min-height: 94px; }
+    .summary-item strong { font-size: 25px; }
+    .content-grid { gap: clamp(28px, 5vw, 64px); }
+    .section-heading h2 { font-size: 30px; }
+    .achievement { border-radius: 3px; background: linear-gradient(145deg, #172119, #121813); }
+    .achievement-art { height: 138px; }
+    .achievement-copy { min-height: 84px; padding: 13px; }
+    .achievement-copy h3 { font-size: 12px; }
+    .achievement-copy p { font-size: 10px; }
+    .trophies { margin-top: 48px; }
+    .trophy { border-radius: 3px; background: linear-gradient(120deg, #172119, #121813); }
+    .trophy-icon { border-radius: 3px; }
+    .trophy-date { font-size: 9px; }
+    .piece-fallback { display: grid; width: 68px; height: 68px; place-items: center; color: var(--lime); font: 40px/1 'Cormorant Garamond', Georgia, serif; text-shadow: 0 8px 13px #0009; }
+    .trophy-fallback { display: grid; width: 23px; height: 23px; place-items: center; color: var(--lime); font-size: 18px; }
+    @media (max-width: 650px) {
+      .topbar { min-height: 0; flex-wrap: wrap; gap: 9px; padding: 13px 0; }
+      .page-nav { order: 3; flex-basis: 100%; justify-content: flex-start; overflow-x: auto; }
+      .page-nav a { flex: 1 0 auto; justify-content: center; }
+      .profile-hero { min-height: 0; padding: 24px 18px; }
+      .avatar-wrap { flex-basis: 66px; width: 66px; height: 66px; }
+      .achievement-art { height: 108px; }
+    }
+    .profile-hero {
+      background-image: linear-gradient(90deg, #18231b 0%, #111813e8 47%, #11181355 100%), url("./chess-study.jpg");
+      background-position: center, 68% 48%;
+      background-size: cover;
+      animation: profile-arrive 760ms 90ms cubic-bezier(.2,.8,.2,1) both, profile-pan 24s 800ms ease-in-out infinite alternate;
+    }
+    body[data-theme="light"] .profile-hero { background-image: linear-gradient(90deg, #fff 0%, #edf3e9e8 47%, #edf3e968 100%), url("./chess-study.jpg"); }
+    body[data-theme="moss"] .profile-hero { background-image: linear-gradient(90deg, #211f18 0%, #171a16e8 47%, #171a1655 100%), url("./chess-study.jpg"); }
+    @media (max-width: 700px) {
+      .profile-hero { background-image: linear-gradient(90deg, #151d17 0%, #151d17e8 58%, #151d1755 100%), url("./chess-study.jpg"); }
+      body[data-theme="light"] .profile-hero { background-image: linear-gradient(90deg, #fff 0%, #edf3e9e8 58%, #edf3e968 100%), url("./chess-study.jpg"); }
+      body[data-theme="moss"] .profile-hero { background-image: linear-gradient(90deg, #211f18 0%, #171a16e8 58%, #171a1655 100%), url("./chess-study.jpg"); }
+    }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; } }
   </style>
 </head>
@@ -191,6 +267,12 @@
       <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
       <span class="brand-name">OPENING <span>LAB</span></span>
     </a>
+    <nav class="page-nav" aria-label="Learning pages">
+      <a href="./learning.html#openings">Openings</a>
+      <a href="./learning.html#train">Train</a>
+      <a href="./learning.html#puzzles">Puzzles</a>
+      <a href="./learning.html#play">Play Stockfish</a>
+    </nav>
     <a class="back-link" href="./index.html"><span aria-hidden="true">←</span> Back to dashboard</a>
   </header>
   <main class="main shell">
@@ -254,6 +336,7 @@
     const recordKey = 'opening-lab-bot-record-v1';
     const progressKey = 'debyutnaya-progress-v1';
     const fallbackSettings = { name: 'Opening Learner', theme: 'dark', showMoveTips: false, avatar: '' };
+    const pieceGlyphs = { 'N-white.svg': '♘', 'P-white.svg': '♙', 'B-white.svg': '♗', 'R-white.svg': '♖', 'Q-white.svg': '♕' };
 
     function readStorage(key, fallback) {
       try {
@@ -266,6 +349,7 @@
 
     const storedSettings = readStorage(settingsKey, fallbackSettings);
     const profile = {
+      ...storedSettings,
       name: typeof storedSettings.name === 'string' && storedSettings.name.trim() ? storedSettings.name.trim().slice(0, 24) : fallbackSettings.name,
       theme: ['dark', 'light', 'moss'].includes(storedSettings.theme) ? storedSettings.theme : 'dark',
       showMoveTips: storedSettings.showMoveTips === true,
@@ -337,6 +421,11 @@
       image.hidden = !profile.avatar;
       fallback.hidden = Boolean(profile.avatar);
       wrap.classList.toggle('has-image', Boolean(profile.avatar));
+      image.onerror = () => {
+        image.hidden = true;
+        fallback.hidden = false;
+        wrap.classList.remove('has-image');
+      };
       if (profile.avatar) image.src = profile.avatar;
       document.getElementById('clear-photo').hidden = !profile.avatar;
     }
@@ -391,8 +480,16 @@
         const image = document.createElement('img');
         image.src = './pieces/' + achievement.piece;
         image.alt = '';
-        image.loading = 'lazy';
+        image.loading = 'eager';
         image.decoding = 'async';
+        image.fetchPriority = 'high';
+        image.addEventListener('error', () => {
+          const fallback = document.createElement('span');
+          fallback.className = 'piece-fallback';
+          fallback.setAttribute('aria-hidden', 'true');
+          fallback.textContent = pieceGlyphs[achievement.piece] || '♟';
+          image.replaceWith(fallback);
+        }, { once: true });
         art.append(image);
         if (!achievement.unlocked) {
           const lock = document.createElement('span');
@@ -432,8 +529,16 @@
         const image = document.createElement('img');
         image.src = './pieces/trophy.svg';
         image.alt = '';
-        image.loading = 'lazy';
+        image.loading = 'eager';
         image.decoding = 'async';
+        image.fetchPriority = 'high';
+        image.addEventListener('error', () => {
+          const fallback = document.createElement('span');
+          fallback.className = 'trophy-fallback';
+          fallback.setAttribute('aria-hidden', 'true');
+          fallback.textContent = '✦';
+          image.replaceWith(fallback);
+        }, { once: true });
         icon.append(image);
         const copy = document.createElement('div');
         const title = document.createElement('h3');

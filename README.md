@@ -1,8 +1,6 @@
-# Math Study and Opening Lab
+# Opening Lab
 
-The homepage offers a short arithmetic exercise. Choose **Open the learning studio** to visit the opening lessons and guided strategy practice.
-
-An English-language chess opening trainer with full games against Stockfish.
+A mobile-friendly chess opening trainer with a playable, no-sign-up homepage, opening lessons, tactical puzzles, and full games against Stockfish. Visit `/croissant` for the creator welcome and free trap-pack entry point.
 
 ## Run locally
 
@@ -15,7 +13,10 @@ Open the local URL printed by Vite. `npm install` prepares the single-threaded S
 
 ## Features
 
-- Drill 18 opening lines as White or Black.
+- Drill 20 opening lines as White or Black, including the Stafford Gambit and Fried Liver Attack.
+- Use the main navigation to open Puzzles, the Opening Explorer, customization, or the account entry point; trainer views remain available through hash routes.
+- Solve opening-trap puzzles in a three-minute Trap Rush, rating-adapted Blunder Punisher, date-based Daily Puzzle, or Spaced Repetition review.
+- Customize board themes, piece presentation, sounds, move highlights, hints, and target puzzle rating; settings are shared between the homepage and trainer.
 - Browse and select openings from the dedicated Openings tab; Train keeps the selected line on the board without the catalog taking over the home view.
 - Play complete games against Stockfish, with a selectable 400–2400 Elo target and either color.
 - Get a Stockfish move suggestion before each turn and review player moves after the game with Brilliant, Perfect, Best, Excellent, Good, Inaccuracy, Mistake, and Blunder labels.
@@ -26,7 +27,7 @@ Open the local URL printed by Vite. `npm install` prepares the single-threaded S
 
 The displayed rating is a target strength. Stockfish's native Elo limit starts at 1320; lower targets combine that limit with a reduced engine skill level.
 
-Chess pieces are locally served SVGs. Attribution and the source license are included in `public/pieces/ATTRIBUTION.txt` when prepared by the install script.
+Chessboards are rendered with CSS Grid and inline SVG pieces; they do not depend on an external chessboard component or image URLs. Profile illustrations may use locally served SVGs. Attribution and the source license are included in `public/pieces/ATTRIBUTION.txt` when prepared by the install script.
 
 ## Publish on GitHub Pages
 

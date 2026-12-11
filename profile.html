@@ -153,9 +153,7 @@
     .topbar { animation: profile-arrive 580ms cubic-bezier(.2,.8,.2,1) both; }
     .main { animation: profile-arrive 760ms 90ms cubic-bezier(.2,.8,.2,1) both; }
     .profile-hero {
-      background-image: linear-gradient(90deg, #18231b 0%, #111813e8 47%, #11181377 100%), url("./chess-study.jpg");
-      background-position: center, 68% 48%;
-      background-size: cover;
+      background-image: linear-gradient(115deg, #18231b, #111813 68%);
       animation: profile-arrive 760ms 90ms cubic-bezier(.2,.8,.2,1) both, profile-pan 24s 800ms ease-in-out infinite alternate;
     }
     .summary-item { animation: profile-arrive 500ms both; }
@@ -172,7 +170,7 @@
     @keyframes profile-arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes profile-pan { from { background-position: center, 68% 48%; } to { background-position: center, 76% 52%; } }
     @media (max-width: 700px) {
-      .profile-hero { background-image: linear-gradient(90deg, #151d17 0%, #151d17e8 58%, #151d1785 100%), url("./chess-study.jpg"); }
+      .profile-hero { background-image: linear-gradient(115deg, #18231b, #111813); }
     }
     @media (prefers-reduced-motion: reduce) {
       .topbar, .main, .profile-hero, .summary-item, .achievement-card { animation: none !important; }
@@ -246,20 +244,19 @@
       .achievement-art { height: 108px; }
     }
     .profile-hero {
-      background-image: linear-gradient(90deg, #18231b 0%, #111813e8 47%, #11181355 100%), url("./chess-study.jpg");
-      background-position: center, 68% 48%;
-      background-size: cover;
+      background-image: linear-gradient(115deg, #18231b, #111813 68%);
       animation: profile-arrive 760ms 90ms cubic-bezier(.2,.8,.2,1) both, profile-pan 24s 800ms ease-in-out infinite alternate;
     }
-    body[data-theme="light"] .profile-hero { background-image: linear-gradient(90deg, #fff 0%, #edf3e9e8 47%, #edf3e968 100%), url("./chess-study.jpg"); }
-    body[data-theme="moss"] .profile-hero { background-image: linear-gradient(90deg, #211f18 0%, #171a16e8 47%, #171a1655 100%), url("./chess-study.jpg"); }
+    body[data-theme="light"] .profile-hero { background-image: linear-gradient(115deg, #fff, #edf3e9 68%); }
+    body[data-theme="moss"] .profile-hero { background-image: linear-gradient(115deg, #211f18, #171a16 68%); }
     @media (max-width: 700px) {
-      .profile-hero { background-image: linear-gradient(90deg, #151d17 0%, #151d17e8 58%, #151d1755 100%), url("./chess-study.jpg"); }
-      body[data-theme="light"] .profile-hero { background-image: linear-gradient(90deg, #fff 0%, #edf3e9e8 58%, #edf3e968 100%), url("./chess-study.jpg"); }
-      body[data-theme="moss"] .profile-hero { background-image: linear-gradient(90deg, #211f18 0%, #171a16e8 58%, #171a1655 100%), url("./chess-study.jpg"); }
+      .profile-hero { background-image: linear-gradient(115deg, #18231b, #111813); }
+      body[data-theme="light"] .profile-hero { background-image: linear-gradient(115deg, #fff, #edf3e9); }
+      body[data-theme="moss"] .profile-hero { background-image: linear-gradient(115deg, #211f18, #171a16); }
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; } }
   </style>
+  <link rel="stylesheet" href="./comfort.css">
 </head>
 <body>
   <header class="topbar shell">
